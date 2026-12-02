@@ -92,7 +92,7 @@
     "i18n:usage": "node .i18n-usage.mjs"
   },
   "overrides": {
-    "minimatch": "^11.0.4"
+    "minimatch": "^11.0.10"
   },
   "allowScripts": {
     "browser-tabs-lock": false
