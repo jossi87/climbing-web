@@ -130,24 +130,16 @@ type FrontpageStatsProps = {
   placement: 'top' | 'sidebar';
   /** Admin-picked area links (`area.pinned`) — rendered as one extra line under the tiles. */
   pinnedAreas?: PinnedArea[];
-  /** Name of the active (“site”) region; pins from any other region get a parenthesised region suffix. */
-  activeRegionName?: string;
 };
 
 /**
  * Full-width line under the stat tiles: a pin, then the pinned areas separated by a middle dot. Deliberately no
  * caption — the pin glyph carries the meaning and a “Pinned areas” label was pure chrome next to four labelled tiles.
  *
- * The list can span regions (followed regions + the active one), so a pin from another region is suffixed with
- * `(Region)`; pins in the region being viewed stay bare, where the suffix would be noise on every item.
+ * The list can span regions (followed regions + the active one), so every pin carries its region in parentheses —
+ * a bare area name would be ambiguous once the user follows more than one region.
  */
-const PinnedAreasLine = ({
-  pinnedAreas,
-  activeRegionName,
-}: {
-  pinnedAreas: PinnedArea[];
-  activeRegionName?: string;
-}) => {
+const PinnedAreasLine = ({ pinnedAreas }: { pinnedAreas: PinnedArea[] }) => {
   const { t } = useTranslation();
   return (
     <nav
@@ -172,9 +164,7 @@ const PinnedAreasLine = ({
               className='hover:text-brand focus-visible:text-brand max-w-full truncate font-medium text-slate-200 transition-colors focus-visible:outline-none'
             >
               {a.areaName}
-              {a.regionName && a.regionName !== activeRegionName ? (
-                <span className='font-normal text-slate-400'> ({a.regionName})</span>
-              ) : null}
+              {a.regionName ? <span className='font-normal text-slate-400'> ({a.regionName})</span> : null}
             </Link>
           </Fragment>
         ))}
@@ -193,7 +183,6 @@ export const FrontpageStats = ({
   isBouldering,
   placement,
   pinnedAreas,
-  activeRegionName,
 }: FrontpageStatsProps) => {
   const { t } = useTranslation();
   const pins = pinnedAreas ?? [];
@@ -245,7 +234,7 @@ export const FrontpageStats = ({
         Optional line: pins arrive with the same `/frontpage` payload as the tiles. No skeleton — reserving height for
         content that usually does not exist would make the region without pins jump on every load.
       */}
-      {pins.length > 0 ? <PinnedAreasLine pinnedAreas={pins} activeRegionName={activeRegionName} /> : null}
+      {pins.length > 0 ? <PinnedAreasLine pinnedAreas={pins} /> : null}
     </Card>
   );
 };
