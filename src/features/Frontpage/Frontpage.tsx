@@ -61,6 +61,8 @@ const Frontpage = () => {
             regionsLoading={regionsLoading}
             statsLoading={isLoading}
             isBouldering={meta.isBouldering}
+            pinnedAreas={isLoading ? undefined : frontpage?.pinnedAreas}
+            activeRegionName={activeRegion?.name}
           />
         </div>
 
@@ -76,6 +78,8 @@ const Frontpage = () => {
                   regionsLoading={regionsLoading}
                   statsLoading={isLoading}
                   isBouldering={meta.isBouldering}
+                  pinnedAreas={isLoading ? undefined : frontpage?.pinnedAreas}
+                  activeRegionName={activeRegion?.name}
                 />
               </div>
               <RandomMediaCard randomMedia={randomMedia} isLoading={isLoading} />

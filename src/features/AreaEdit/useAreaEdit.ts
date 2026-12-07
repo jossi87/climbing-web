@@ -22,6 +22,7 @@ type State = Required<
     | 'lockedSuperadmin'
     | 'name'
     | 'noDogsAllowed'
+    | 'pinned'
     | 'regionGradeSystemIds'
     | 'sunFromHour'
     | 'sunToHour'
@@ -42,7 +43,7 @@ type Update =
     }
   | {
       action: 'set-boolean';
-      key: 'trash' | 'forDevelopers' | 'noDogsAllowed';
+      key: 'trash' | 'forDevelopers' | 'noDogsAllowed' | 'pinned';
       value: boolean;
     }
   | {
@@ -78,6 +79,7 @@ const DEFAULT_STATE: State = {
   lockedSuperadmin: false,
   name: '',
   noDogsAllowed: false,
+  pinned: false,
   regionGradeSystemIds: [],
   sunFromHour: 0,
   sunToHour: 0,
@@ -212,7 +214,7 @@ export const useAreaEdit = ({ areaId }: { areaId: number }) => {
       [],
     ),
     setBoolean: useCallback(
-      (key: 'trash' | 'forDevelopers' | 'noDogsAllowed') => (_: unknown, d: { checked?: boolean }) =>
+      (key: 'trash' | 'forDevelopers' | 'noDogsAllowed' | 'pinned') => (_: unknown, d: { checked?: boolean }) =>
         dispatch({ action: 'set-boolean', key, value: !!d.checked }),
       [],
     ),

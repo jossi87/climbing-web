@@ -202,6 +202,11 @@ export const AreaEdit = () => {
                 onChange={() => setBoolean('noDogsAllowed')(dummyEvent, { checked: !data.noDogsAllowed })}
               />
               <Toggle
+                label={t('areaEdit.pinned')}
+                checked={!!data.pinned}
+                onChange={() => setBoolean('pinned')(dummyEvent, { checked: !data.pinned })}
+              />
+              <Toggle
                 label={t('areaEdit.trash')}
                 checked={!!data.trash}
                 disabled={!data.id || data.id <= 0}

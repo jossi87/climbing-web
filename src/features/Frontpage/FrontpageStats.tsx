@@ -1,11 +1,14 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { Database, CheckCircle, Globe, Map, type LucideIcon } from 'lucide-react';
+import { Database, CheckCircle, Globe, Map, Pin, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { numberWithCommas } from '../../api';
 import { cn } from '../../lib/utils';
 import type { components } from '../../@types/buldreinfo/swagger';
 import { Card, SectionLabel } from '../../shared/ui';
 import { designContract } from '../../design/contract';
+
+type PinnedArea = components['schemas']['FrontpagePinnedArea'];
 
 /**
  * Outer corners must match the parent `Card` radius — otherwise `hover:border-brand-border` draws a square
@@ -125,8 +128,62 @@ type FrontpageStatsProps = {
    * `sidebar` — aside column (`lg+`): 2×2 so cells stay readable.
    */
   placement: 'top' | 'sidebar';
+  /** Admin-picked area links (`area.pinned`) — rendered as one extra line under the tiles. */
+  pinnedAreas?: PinnedArea[];
+  /** Name of the active (“site”) region; pins from any other region get a parenthesised region suffix. */
+  activeRegionName?: string;
 };
 
+/**
+ * Full-width line under the stat tiles: a pin, then the pinned areas separated by a middle dot. Deliberately no
+ * caption — the pin glyph carries the meaning and a “Pinned areas” label was pure chrome next to four labelled tiles.
+ *
+ * The list can span regions (followed regions + the active one), so a pin from another region is suffixed with
+ * `(Region)`; pins in the region being viewed stay bare, where the suffix would be noise on every item.
+ */
+const PinnedAreasLine = ({
+  pinnedAreas,
+  activeRegionName,
+}: {
+  pinnedAreas: PinnedArea[];
+  activeRegionName?: string;
+}) => {
+  const { t } = useTranslation();
+  return (
+    <nav
+      aria-label={t('frontpage.pinnedAreas')}
+      className={cn(
+        'bg-surface-card flex items-center gap-2 px-3 py-2 sm:px-4',
+        designContract.surfaces.shellHairline,
+        'border-t',
+      )}
+    >
+      <Pin size={13} strokeWidth={2.25} aria-hidden className='shrink-0 text-slate-400' />
+      <span className='flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] leading-tight'>
+        {pinnedAreas.map((a, i) => (
+          <Fragment key={a.areaId ?? a.areaName}>
+            {i > 0 && (
+              <span aria-hidden className='text-slate-500'>
+                ·
+              </span>
+            )}
+            <Link
+              to={`/area/${a.areaId ?? 0}`}
+              className='hover:text-brand focus-visible:text-brand max-w-full truncate font-medium text-slate-200 transition-colors focus-visible:outline-none'
+            >
+              {a.areaName}
+              {a.regionName && a.regionName !== activeRegionName ? (
+                <span className='font-normal text-slate-400'> ({a.regionName})</span>
+              ) : null}
+            </Link>
+          </Fragment>
+        ))}
+      </span>
+    </nav>
+  );
+};
+
+/** Same height as `PinnedAreasLine` so resolving `/frontpage` does not shove the panels below it. */
 export const FrontpageStats = ({
   stats,
   regionsTo,
@@ -135,8 +192,11 @@ export const FrontpageStats = ({
   statsLoading,
   isBouldering,
   placement,
+  pinnedAreas,
+  activeRegionName,
 }: FrontpageStatsProps) => {
   const { t } = useTranslation();
+  const pins = pinnedAreas ?? [];
 
   return (
     <Card flush className='border-0'>
@@ -181,6 +241,11 @@ export const FrontpageStats = ({
           tileRadiusClass={statTileOuterRadius(placement, 3)}
         />
       </div>
+      {/*
+        Optional line: pins arrive with the same `/frontpage` payload as the tiles. No skeleton — reserving height for
+        content that usually does not exist would make the region without pins jump on every load.
+      */}
+      {pins.length > 0 ? <PinnedAreasLine pinnedAreas={pins} activeRegionName={activeRegionName} /> : null}
     </Card>
   );
 };

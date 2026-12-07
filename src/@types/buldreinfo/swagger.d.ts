@@ -1711,7 +1711,6 @@ export type components = {
             media?: components["schemas"]["Media"][];
         };
         ProblemTick: {
-            repeats?: components["schemas"]["TickRepeat"][];
             /** Format: int32 */
             id?: number;
             /** Format: int32 */
@@ -1725,6 +1724,7 @@ export type components = {
             /** Format: double */
             stars?: number;
             writable?: boolean;
+            repeats?: components["schemas"]["TickRepeat"][];
         };
         ProblemTodo: {
             /** Format: int32 */
@@ -1823,6 +1823,7 @@ export type components = {
             lockedAdmin?: boolean;
             lockedSuperadmin?: boolean;
             forDevelopers?: boolean;
+            pinned?: boolean;
             accessInfo?: string;
             accessClosed?: string;
             noDogsAllowed?: boolean;
@@ -2211,15 +2212,17 @@ export type components = {
             sectorLockedAdmin?: boolean;
             sectorLockedSuperadmin?: boolean;
             /** Format: int32 */
-            num?: number;
-            /** Format: int32 */
             id?: number;
             /** Format: int32 */
             idTickRepeat?: number;
             subType?: string;
+            tradGear?: boolean;
             /** Format: int32 */
             numPitches?: number;
             discipline?: string;
+            isBouldering?: boolean;
+            isRopeClimbing?: boolean;
+            isIceClimbing?: boolean;
             /** Format: int32 */
             idProblem?: number;
             /** Format: int32 */
@@ -2239,11 +2242,9 @@ export type components = {
             noPersonalGrade?: boolean;
             /** Format: int32 */
             gradeSystemId?: number;
+            /** Format: int32 */
+            num?: number;
             coordinates?: components["schemas"]["Coordinates"];
-            tradGear?: boolean;
-            isBouldering?: boolean;
-            isIceClimbing?: boolean;
-            isRopeClimbing?: boolean;
         };
         ProblemSearchResult: {
             /** Format: int32 */
@@ -2266,6 +2267,7 @@ export type components = {
             /** Format: int32 */
             weight?: number;
             color?: string;
+            intermediate?: boolean;
         };
         GradeSystem: {
             /** Format: int32 */
@@ -2370,6 +2372,7 @@ export type components = {
         };
         Frontpage: {
             stats?: components["schemas"]["FrontpageStats"];
+            pinnedAreas?: components["schemas"]["FrontpagePinnedArea"][];
             randomMedia?: components["schemas"]["FrontpageRandomMedia"][];
             firstAscents?: components["schemas"]["FrontpageFirstAscent"][];
             recentAscents?: components["schemas"]["FrontpageRecentAscent"][];
@@ -2416,6 +2419,12 @@ export type components = {
             problemLockedSuperadmin?: boolean;
             problemName?: string;
             grade?: string;
+        };
+        FrontpagePinnedArea: {
+            /** Format: int32 */
+            areaId?: number;
+            areaName?: string;
+            regionName?: string;
         };
         FrontpageRandomMedia: {
             identity?: components["schemas"]["MediaIdentity"];
@@ -2508,6 +2517,7 @@ export type components = {
             lockedAdmin?: boolean;
             lockedSuperadmin?: boolean;
             forDevelopers?: boolean;
+            pinned?: boolean;
             name?: string;
             coordinates?: components["schemas"]["Coordinates"];
         };
@@ -2522,7 +2532,6 @@ export type components = {
         };
         Activity: {
             activityIds?: number[];
-            activityThumbnails?: components["schemas"]["ActivityThumbnail"][];
             /** Format: date-time */
             timestamp?: string;
             /** Format: int32 */
@@ -2542,9 +2551,10 @@ export type components = {
             problemName?: string;
             problemSubtype?: string;
             problemTradGear?: boolean;
+            grade?: string;
             /** Format: int32 */
             gradeSystemId?: number;
-            grade?: string;
+            activityThumbnails?: components["schemas"]["ActivityThumbnail"][];
             media?: components["schemas"]["ActivityMedia"][];
             /** Format: int32 */
             stars?: number;

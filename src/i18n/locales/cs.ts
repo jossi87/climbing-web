@@ -708,6 +708,7 @@ export const cs: Catalog = {
     panelNewest: 'Nové',
     panelNewestMedia: 'Nová média',
     panelLastComments: 'Poslední komentáře',
+    pinnedAreas: 'Připnuté oblasti',
     // Prázdné stavy; panel s komentáři se při prázdném seznamu vůbec nezobrazí.
     emptyNewestBoulders: 'Zatím žádné nové bouldery.',
     emptyNewestRoutes: 'Zatím žádné nové cesty.',
@@ -1297,6 +1298,7 @@ export const cs: Catalog = {
     forDevelopers: 'Pro vývojáře',
     noDogsAllowed: 'Zákaz psů',
     trash: 'Koš',
+    pinned: 'Připnout na úvodní stránku',
     descriptionPlaceholder: 'Zadejte popis',
     closedLabel: 'Oblast uzavřena',
     closedReasonPlaceholder: 'Zadejte důvod uzavření...',

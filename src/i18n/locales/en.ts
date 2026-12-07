@@ -968,6 +968,8 @@ export const en = {
     panelNewest: 'Newest',
     panelNewestMedia: 'Newest Media',
     panelLastComments: 'Last Comments',
+    /** Screen-reader name for the pin line in the frontpage stats card — the visible line has no caption. */
+    pinnedAreas: 'Pinned areas',
     /** Empty states, one per panel (the Comments panel is hidden altogether when it has no entries). */
     emptyNewestBoulders: 'No new boulders yet.',
     emptyNewestRoutes: 'No new routes yet.',
@@ -1711,6 +1713,7 @@ export const en = {
     forDevelopers: 'For developers',
     noDogsAllowed: 'No dogs allowed',
     trash: 'Trash',
+    pinned: 'Pin to frontpage',
     descriptionPlaceholder: 'Enter description',
     closedLabel: 'Area Closed',
     closedReasonPlaceholder: 'Enter closed-reason...',
