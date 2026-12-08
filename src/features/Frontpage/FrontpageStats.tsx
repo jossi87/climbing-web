@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { Database, CheckCircle, Globe, Map, Pin, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -133,25 +133,41 @@ type FrontpageStatsProps = {
 };
 
 /**
- * Full-width line under the stat tiles: a pin, then the pinned areas separated by a middle dot. Deliberately no
- * caption — the pin glyph carries the meaning and a “Pinned areas” label was pure chrome next to four labelled tiles.
+ * Footer line under the stat tiles: a counted `SectionLabel` eyebrow in the same recipe as the tiles, then the pinned
+ * areas separated by a middle dot. The caption is load-bearing rather than chrome — a bare glyph + link row under the
+ * tiles read as a header for the random-media card on phones, where panels are full-bleed and separated by shadow.
  *
  * The list can span regions (followed regions + the active one), so every pin carries its region in parentheses —
  * a bare area name would be ambiguous once the user follows more than one region.
  */
 const PinnedAreasLine = ({ pinnedAreas }: { pinnedAreas: PinnedArea[] }) => {
   const { t } = useTranslation();
+  /** Two instances render per page (mobile strip + desktop aside) — `useId` keeps the `aria-labelledby` target unique. */
+  const labelId = useId();
   return (
     <nav
-      aria-label={t('frontpage.pinnedAreas')}
+      aria-labelledby={labelId}
       className={cn(
-        'bg-surface-card flex items-center gap-2 px-3 py-2 sm:px-4',
+        'bg-surface-card flex flex-wrap items-baseline gap-x-3 gap-y-1 px-3 py-2 sm:px-4',
         designContract.surfaces.shellHairline,
         'border-t',
       )}
     >
-      <Pin size={13} strokeWidth={2.25} aria-hidden className='shrink-0 text-slate-400' />
-      <span className='flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] leading-tight'>
+      {/*
+        Caption and links share one text baseline: the eyebrow is 10–11px and the links 13px, so centring the two boxes
+        (`items-center`) dropped the smaller caps below the link baseline. The pin takes `self-center` so the group's
+        baseline comes from the label rather than the icon's bottom edge.
+      */}
+      <span className='flex shrink-0 items-baseline gap-1.5'>
+        <Pin size={12} strokeWidth={2.5} aria-hidden className='self-center text-slate-400' />
+        <SectionLabel
+          id={labelId}
+          className='!text-[10px] !leading-none !tracking-[0.06em] whitespace-nowrap text-slate-400 sm:!text-[11px] sm:!tracking-[0.1em]'
+        >
+          {t('frontpage.pinnedArea', { count: pinnedAreas.length })}
+        </SectionLabel>
+      </span>
+      <span className='flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[13px] leading-tight'>
         {pinnedAreas.map((a, i) => (
           <Fragment key={a.areaId ?? a.areaName}>
             {i > 0 && (
@@ -173,7 +189,7 @@ const PinnedAreasLine = ({ pinnedAreas }: { pinnedAreas: PinnedArea[] }) => {
   );
 };
 
-/** Same height as `PinnedAreasLine` so resolving `/frontpage` does not shove the panels below it. */
+/** Tiles hold fixed heights (see `statTileBaseClass`), so resolving `/frontpage` never resizes the strip or the aside. */
 export const FrontpageStats = ({
   stats,
   regionsTo,

@@ -708,7 +708,10 @@ export const cs: Catalog = {
     panelNewest: 'Nové',
     panelNewestMedia: 'Nová média',
     panelLastComments: 'Poslední komentáře',
-    pinnedAreas: 'Připnuté oblasti',
+    // Popisek řádku s připnutými oblastmi (zároveň `aria-labelledby`); počítaný kvůli jednotnému číslu.
+    pinnedArea_one: 'Připnutá oblast',
+    pinnedArea_few: 'Připnuté oblasti',
+    pinnedArea_other: 'Připnutých oblastí',
     // Prázdné stavy; panel s komentáři se při prázdném seznamu vůbec nezobrazí.
     emptyNewestBoulders: 'Zatím žádné nové bouldery.',
     emptyNewestRoutes: 'Zatím žádné nové cesty.',

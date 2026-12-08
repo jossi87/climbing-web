@@ -968,8 +968,14 @@ export const en = {
     panelNewest: 'Newest',
     panelNewestMedia: 'Newest Media',
     panelLastComments: 'Last Comments',
-    /** Screen-reader name for the pin line in the frontpage stats card — the visible line has no caption. */
-    pinnedAreas: 'Pinned areas',
+    /**
+     * Caption on the pin line in the frontpage stats card — doubles as its `aria-labelledby` name. Counted, because a
+     * region usually pins one area and “Pinned areas: Projects” reads wrong; `_few` only exists so `cs` can mirror the
+     * key set (English plural rules never select it — same reason `counts.*` declares one).
+     */
+    pinnedArea_one: 'Pinned area',
+    pinnedArea_few: 'Pinned areas',
+    pinnedArea_other: 'Pinned areas',
     /** Empty states, one per panel (the Comments panel is hidden altogether when it has no entries). */
     emptyNewestBoulders: 'No new boulders yet.',
     emptyNewestRoutes: 'No new routes yet.',
