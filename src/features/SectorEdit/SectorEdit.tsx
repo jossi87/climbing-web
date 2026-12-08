@@ -633,8 +633,11 @@ export const SectorEdit = ({ sector, area }: Props) => {
               />
 
               <div className='space-y-2'>
-                <label className={labelClasses}>{t('common.moveToTrash')}</label>
+                <label htmlFor='sector-edit-trash' className={cn(labelClasses, 'w-fit cursor-pointer select-none')}>
+                  {t('common.moveToTrash')}
+                </label>
                 <FormSwitch
+                  id='sector-edit-trash'
                   checked={!!data.trash}
                   onChange={() => setData((p) => ({ ...p, trash: !p.trash }))}
                   disabled={!data.id || data.id <= 0}
@@ -742,25 +745,27 @@ export const SectorEdit = ({ sector, area }: Props) => {
           <SectionHeader title={t('place.map')} icon={MapPin} />
           {/* Include all markers toggle */}
           <div className='-mt-4 mb-2 flex items-center gap-2 px-3 sm:px-5'>
-            <FormSwitch
-              checked={sectorMarkers !== null}
-              onChange={() => {
-                if (sectorMarkers === null) {
-                  setSectorMarkers(
-                    data.problems
-                      ?.filter((p): p is Required<Pick<typeof p, 'coordinates' | 'name'>> => !!p.coordinates)
-                      .map((p) => ({ coordinates: p.coordinates, label: p.name })) ?? [],
-                  );
-                } else {
-                  setSectorMarkers(null);
-                }
-              }}
-              variant='brand'
-              aria-label={t('sectorEdit.includeAllMarkers')}
-            />
-            <span className='text-[12px] font-medium text-slate-300 sm:text-[13px]'>
-              {t('sectorEdit.includeAllMarkers')}
-            </span>
+            <label className='flex cursor-pointer items-center gap-2'>
+              <FormSwitch
+                checked={sectorMarkers !== null}
+                onChange={() => {
+                  if (sectorMarkers === null) {
+                    setSectorMarkers(
+                      data.problems
+                        ?.filter((p): p is Required<Pick<typeof p, 'coordinates' | 'name'>> => !!p.coordinates)
+                        .map((p) => ({ coordinates: p.coordinates, label: p.name })) ?? [],
+                    );
+                  } else {
+                    setSectorMarkers(null);
+                  }
+                }}
+                variant='brand'
+                aria-label={t('sectorEdit.includeAllMarkers')}
+              />
+              <span className='text-[12px] font-medium text-slate-300 select-none sm:text-[13px]'>
+                {t('sectorEdit.includeAllMarkers')}
+              </span>
+            </label>
           </div>
           {/* Tab bar: Parking | Outline | Trail tabs | + Add */}
           <div

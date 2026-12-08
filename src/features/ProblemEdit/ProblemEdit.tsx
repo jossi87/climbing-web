@@ -397,8 +397,11 @@ const ProblemEdit = ({ problem, sector }: Props) => {
               </div>
 
               <div className='space-y-2'>
-                <label className={labelClasses}>{t('common.moveToTrash')}</label>
+                <label htmlFor='problem-edit-trash' className={cn(labelClasses, 'w-fit cursor-pointer select-none')}>
+                  {t('common.moveToTrash')}
+                </label>
                 <FormSwitch
+                  id='problem-edit-trash'
                   checked={!!data.trash}
                   onChange={() => setData((prev) => ({ ...prev, trash: !prev.trash }))}
                   disabled={!data.id || data.id <= 0}
@@ -771,15 +774,17 @@ const ProblemEdit = ({ problem, sector }: Props) => {
             />
           </div>
           <div className='flex items-center gap-2 px-0 py-2 sm:gap-3 sm:px-0'>
-            <FormSwitch
-              checked={showSectorMarkers}
-              onChange={() => setShowSectorMarkers(!showSectorMarkers)}
-              variant='brand'
-              aria-label={t('problemEdit.includeSiblingsAria')}
-            />
-            <span className='text-[12px] font-medium text-slate-300 sm:text-[13px]'>
-              {t('problemEdit.includeSiblings')}
-            </span>
+            <label className='flex cursor-pointer items-center gap-2 sm:gap-3'>
+              <FormSwitch
+                checked={showSectorMarkers}
+                onChange={() => setShowSectorMarkers(!showSectorMarkers)}
+                variant='brand'
+                aria-label={t('problemEdit.includeSiblingsAria')}
+              />
+              <span className='text-[12px] font-medium text-slate-300 select-none sm:text-[13px]'>
+                {t('problemEdit.includeSiblings')}
+              </span>
+            </label>
             <div className='ml-auto'>
               <button
                 type='button'

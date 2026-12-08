@@ -453,11 +453,18 @@ export const AreaEdit = () => {
   );
 };
 
+/**
+ * Toggle row in the edit forms. The caption is part of a `<label>`, so clicking the text toggles the switch as well —
+ * a switch is a `button` (labelable), and a click on the label is forwarded to it. A `div` here (the previous markup)
+ * made the caption look clickable while doing nothing.
+ */
 const Toggle = ({ label, checked, onChange, disabled }: ToggleProps) => (
-  <div className={cn('flex items-center gap-2 sm:gap-3', disabled && 'cursor-not-allowed opacity-40')}>
+  <label
+    className={cn('flex items-center gap-2 sm:gap-3', disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer')}
+  >
     <FormSwitch checked={checked} onChange={onChange} disabled={disabled} variant='brand' aria-label={label} />
-    <span className='text-[12px] font-medium text-slate-300 sm:text-[13px]'>{label}</span>
-  </div>
+    <span className='text-[12px] font-medium text-slate-300 select-none sm:text-[13px]'>{label}</span>
+  </label>
 );
 
 export default AreaEdit;

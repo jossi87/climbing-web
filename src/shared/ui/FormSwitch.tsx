@@ -12,6 +12,13 @@ type Props = {
   variant?: FormSwitchVariant;
   /** `compact` — dense toolbars / inline filters (Problem list); `default` — forms. */
   size?: FormSwitchSize;
+  /**
+   * Id of the switch button, so a caption rendered *above* the switch can be a `<label htmlFor>` for it. Browsers
+   * forward a click on the label to its labeled control, so the caption becomes a second hit target (the switch is a
+   * `button`, which is a labelable element). Rows that render switch + caption side by side don't need it — wrap both
+   * in a `<label>` instead.
+   */
+  id?: string;
   'aria-label'?: string;
   className?: string;
 };
@@ -26,6 +33,7 @@ export function FormSwitch({
   disabled,
   variant = 'brand',
   size = 'default',
+  id,
   'aria-label': ariaLabel,
   className,
 }: Props) {
@@ -60,6 +68,7 @@ export function FormSwitch({
 
   return (
     <button
+      id={id}
       type='button'
       role='switch'
       data-form-switch
