@@ -1,6 +1,7 @@
 import { Star, Lock, LockKeyhole } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/utils';
+import { snapToHalfStar } from './starRating';
 
 const lockIconStroke = 2.35;
 
@@ -101,8 +102,9 @@ export const Stars = ({
   muted?: boolean;
 }) => {
   if (numStars === -1) return null;
-  const fullStars = Math.floor(numStars);
-  const hasHalfStar = numStars % 1 !== 0;
+  const rounded = snapToHalfStar(numStars);
+  const fullStars = Math.floor(rounded);
+  const hasHalfStar = rounded % 1 !== 0;
   const stars = [];
   const filledClass = 'stars-rating-filled';
   const outlineClass = 'stars-rating-empty';

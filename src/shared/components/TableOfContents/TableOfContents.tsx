@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { LockSymbol, Stars } from '../../ui/Indicators';
+import { snapToHalfStar } from '../../ui/starRating';
 import { SunOnWall, Orientation } from '../Widgets/ClimbingWidgets';
 import type { components } from '../../../@types/buldreinfo/swagger';
 import { ArrowUpCircle, Compass, Sun } from 'lucide-react';
@@ -274,7 +275,7 @@ export const TableOfContents = ({
                                 <TradGearMarker line={problem.passiveGearTooltip} className='ml-0 shrink-0' />
                               ) : null}
                             </span>
-                            {problem.stars ? (
+                            {snapToHalfStar(problem.stars ?? 0) > 0 ? (
                               <div className='flex origin-left scale-75 items-center'>
                                 <Stars numStars={problem.stars} size={14} />
                               </div>
